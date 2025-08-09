@@ -1,0 +1,1016 @@
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Srls - Il Vostro Partner Unico per Servizi Globali</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-green: #1E4620;
+            --secondary-green: #A3B18A;
+            --core-neutral: #F7F7F2;
+            --dark-neutral: #343A40;
+            --accent-gold: #DAA520;
+            --accent-gold-glow: rgba(218, 165, 32, 0.5);
+            --primary-green-glow: rgba(30, 70, 32, 0.4);
+
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--core-neutral);
+            color: var(--dark-neutral);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- Cursor Trail Effect --- */
+        .cursor-trail {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--accent-gold);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: transform 0.1s ease-out, width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+            opacity: 0;
+        }
+
+        body:hover .cursor-trail {
+            opacity: 1;
+        }
+
+        .cursor-trail.grow {
+            transform: translate(-50%, -50%) scale(5);
+            background-color: var(--accent-gold-glow);
+            border: 1px solid var(--accent-gold);
+        }
+        
+        .cursor-trail.hide {
+            opacity: 0;
+        }
+
+        /* --- Global Styles & Utilities --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--primary-green);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-green);
+            margin: 1rem auto 0;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--primary-green);
+            text-decoration: none;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            cursor: none; /* For custom cursor interaction */
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: white;
+            border-color: var(--accent-gold);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--accent-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--accent-gold-glow);
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-green);
+            color: var(--core-neutral);
+            border-color: var(--primary-green);
+        }
+
+        .btn-secondary:hover {
+            background-color: transparent;
+            color: var(--primary-green);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--primary-green-glow);
+        }
+
+        /* --- Scroll Reveal Animation --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header & Navigation --- */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: background-color 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .main-header.scrolled {
+            background-color: rgba(247, 247, 242, 0.95);
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+        
+        .logo svg {
+            width: 35px;
+            height: 35px;
+            margin-right: 10px;
+            fill: var(--primary-green);
+            transition: transform 0.4s ease;
+        }
+
+        .logo:hover svg {
+            transform: rotate(360deg);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-item {
+            margin-left: 2rem;
+        }
+
+        .nav-link {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--primary-green);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: url('https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') no-repeat center center/cover;
+            position: relative;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(30, 70, 32, 0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--core-neutral);
+        }
+
+        .hero-content h1 {
+            color: var(--core-neutral);
+            font-size: 4rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 1.5rem auto 2.5rem;
+            font-weight: 400;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        /* --- Services Section --- */
+        #servizi {
+            background-color: #ffffff;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .service-card {
+            background-color: var(--core-neutral);
+            border-radius: 10px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(52, 58, 64, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            color: var(--accent-gold);
+        }
+
+        /* --- USP Section --- */
+        #vantaggio {
+            background-color: var(--primary-green);
+            color: var(--core-neutral);
+        }
+
+        #vantaggio h2, #vantaggio h3 {
+            color: var(--core-neutral);
+        }
+
+        #vantaggio h2::after {
+            background-color: var(--secondary-green);
+        }
+        
+        .usp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .usp-item .usp-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* --- About Us Section --- */
+        #chi-siamo {
+            background-color: #ffffff;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            text-align: left;
+        }
+        
+        .about-text h2::after {
+            margin: 1rem 0 0;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(52, 58, 64, 0.15);
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 5px solid var(--secondary-green);
+            border-radius: 10px;
+            z-index: -1;
+            transition: all 0.4s ease;
+        }
+        
+        .about-image:hover::before {
+            transform: translate(10px, 10px);
+        }
+        
+        /* --- Sectors Section --- */
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .sector-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 350px;
+            color: white;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            transition: transform 0.4s ease;
+        }
+
+        .sector-card:hover {
+            transform: scale(1.05);
+        }
+
+        .sector-card img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .sector-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .sector-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 60%);
+        }
+        
+        .sector-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .sector-content h3 {
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        /* --- Contact Section --- */
+        #contatti {
+            background-color: #ffffff;
+        }
+        
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: flex-start;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px var(--primary-green-glow);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-info-item i {
+            width: 30px;
+            font-size: 1.2rem;
+            color: var(--primary-green);
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            height: 250px;
+            border-radius: 5px;
+            margin-top: 2rem;
+        }
+        
+        /* --- Footer --- */
+        .main-footer {
+            background-color: var(--dark-neutral);
+            color: #ccc;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-col h4 {
+            color: var(--core-neutral);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-heading);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-col a {
+            color: #ccc;
+            transition: color 0.3s, padding-left 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+
+        .footer-socials {
+            margin-top: 1.5rem;
+        }
+        
+        .footer-socials a {
+            color: #ccc;
+            font-size: 1.5rem;
+            margin-right: 1.5rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .footer-socials a:hover {
+            color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #4a5157;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            .hero-content h1 { font-size: 3rem; }
+            h2 { font-size: 2.2rem; }
+
+            .about-content {
+                flex-direction: column;
+            }
+            .about-text {
+                margin-bottom: 3rem;
+            }
+            
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                margin-top: 2rem;
+            }
+
+            .sectors-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 0 1rem; }
+            section { padding: 4rem 0; }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                background-color: var(--core-neutral);
+                width: 100%;
+                height: 100vh;
+                text-align: center;
+                transition: 0.4s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                margin: 2rem 0;
+            }
+
+            .nav-link {
+                font-size: 1.5rem;
+                color: var(--primary-green);
+            }
+
+            .hamburger {
+                display: block;
+                z-index: 1001; /* Above nav menu */
+            }
+
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1.1rem; }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .usp-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sectors-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-col {
+                margin-bottom: 2rem;
+            }
+            
+            .footer-col ul li {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor-trail"></div>
+
+    <header class="main-header">
+        <div class="container">
+            <nav class="nav-bar">
+                <a href="#home" class="logo">
+                    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM159.3 128.8c-10.7-5.3-23.3-3-31 6.2s-7.8 22.2-2.5 31.9l38.2 70.8c-18.5 6.4-36.4 14-53.5 22.8c-32.5 16.7-60.8 38.6-84.8 65.4c-11.9 13.2-12.2 33.3-.8 46.8s32.2 17.2 46.2 5.1c21.9-19 48.2-34.1 78.4-44.8c30.1-10.7 62.7-16.3 96.9-16.3s66.8 5.6 96.9 16.3c30.2 10.7 56.5 25.8 78.4 44.8c14 12.1 34.2 11.4 46.2-5.1s11.1-33.6-.8-46.8c-24-26.8-52.3-48.7-84.8-65.4c-17.1-8.8-35-16.4-53.5-22.8l38.2-70.8c5.3-9.7 3-22.2-6.2-31.9s-22.2-7.8-31.9-2.5l-62.5 31.3L159.3 128.8z"/></svg>
+                    Green Srls
+                </a>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="#servizi" class="nav-link">Servizi</a></li>
+                    <li class="nav-item"><a href="#chi-siamo" class="nav-link">Chi Siamo</a></li>
+                    <li class="nav-item"><a href="#settori" class="nav-link">Settori</a></li>
+                    <li class="nav-item"><a href="#contatti" class="nav-link">Contatti</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home">
+            <div class="container hero-content">
+                <h1 class="reveal">Il Vostro Partner Unico per Servizi Globali.</h1>
+                <p class="reveal" style="transition-delay: 0.2s;">Affidabile, Professionale, Completo. Semplifichiamo la gestione delle vostre strutture con un servizio integrato di alta qualità.</p>
+                <a href="#contatti" class="btn btn-primary reveal" style="transition-delay: 0.4s;">Richiedi un Preventivo</a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servizi">
+            <div class="container">
+                <h2 class="reveal">I Nostri Servizi</h2>
+                <div class="services-grid">
+                    <div class="service-card reveal">
+                        <i class="fas fa-leaf service-icon"></i>
+                        <h3>Manutenzione del Verde</h3>
+                        <p>Cura e progettazione di aree verdi pubbliche e private per un ambiente sano e rigoglioso.</p>
+                    </div>
+                    <div class="service-card reveal" style="transition-delay: 0.1s;">
+                        <i class="fas fa-broom service-icon"></i>
+                        <h3>Pulizie Professionali</h3>
+                        <p>Servizi di pulizia civile e industriale, garantendo igiene e decoro in ogni ambiente di lavoro.</p>
+                    </div>
+                    <div class="service-card reveal" style="transition-delay: 0.2s;">
+                        <i class="fas fa-box-open service-icon"></i>
+                        <h3>Facchinaggio e Logistica</h3>
+                        <p>Gestione efficiente di movimentazione merci, traslochi e supporto logistico su misura.</p>
+                    </div>
+                    <div class="service-card reveal" style="transition-delay: 0.3s;">
+                        <i class="fas fa-bug-slash service-icon"></i>
+                        <h3>Disinfestazione</h3>
+                        <p>Interventi rapidi e risolutivi di disinfestazione e derattizzazione per ambienti sicuri e protetti.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- USP "Global Service" Advantage Section -->
+        <section id="vantaggio">
+            <div class="container">
+                <h2 class="reveal">Semplifica la tua gestione. Un solo partner, zero problemi.</h2>
+                <p class="reveal" style="text-align: center; max-width: 800px; margin-left: auto; margin-right:auto;">Il nostro modello "Global Service" è pensato per offrire la massima efficienza, riducendo i costi e la complessità gestionale. Affidati a un unico interlocutore per tutte le tue necessità.</p>
+                <div class="usp-grid">
+                    <div class="usp-item reveal">
+                        <i class="fas fa-cogs usp-icon"></i>
+                        <h3>Massima Efficienza</h3>
+                        <p>Coordinamento centralizzato dei servizi per un'esecuzione impeccabile e tempestiva.</p>
+                    </div>
+                    <div class="usp-item reveal" style="transition-delay: 0.2s;">
+                        <i class="fas fa-euro-sign usp-icon"></i>
+                        <h3>Risparmio di Costi</h3>
+                        <p>Ottimizzazione delle risorse e piani tariffari vantaggiosi grazie alla gestione integrata.</p>
+                    </div>
+                    <div class="usp-item reveal" style="transition-delay: 0.4s;">
+                        <i class="fas fa-hands-helping usp-icon"></i>
+                        <h3>Interlocutore Unico</h3>
+                        <p>Un solo punto di contatto per una comunicazione chiara, veloce e senza complicazioni.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="chi-siamo">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text reveal">
+                        <h2>Affidabilità Naturale, al Vostro Servizio</h2>
+                        <p>Fondata a Roma, Green Srls nasce dalla volontà di offrire un servizio di facility management che sia allo stesso tempo dinamico, professionale e profondamente radicato nei valori di qualità e fiducia. Siamo un'azienda giovane, ma con un'esperienza consolidata.</p>
+                        <p>La nostra missione è diventare il partner di fiducia per aziende, condomini ed enti pubblici, garantendo non solo l'esecuzione dei servizi, ma una vera e propria consulenza per la valorizzazione e la manutenzione degli spazi. Crediamo in un approccio proattivo, dove ogni cliente è unico e merita una soluzione su misura.</p>
+                        <a href="#contatti" class="btn btn-secondary">Scopri il nostro metodo</a>
+                    </div>
+                    <div class="about-image reveal" style="transition-delay: 0.2s;">
+                        <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Team di Green Srls in riunione">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sectors We Serve Section -->
+        <section id="settori">
+            <div class="container">
+                <h2 class="reveal">I Settori che Serviamo</h2>
+                <div class="sectors-grid">
+                    <a href="#contatti" class="sector-card reveal">
+                        <img src="https://images.pexels.com/photos/221027/pexels-photo-221027.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Condominio moderno">
+                        <div class="sector-content">
+                            <h3>Condomini</h3>
+                            <p>Gestione completa delle aree comuni, dal verde alle pulizie.</p>
+                        </div>
+                    </a>
+                    <a href="#contatti" class="sector-card reveal" style="transition-delay: 0.2s;">
+                        <img src="https://images.pexels.com/photos/267507/pexels-photo-267507.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Ufficio moderno e luminoso">
+                        <div class="sector-content">
+                            <h3>Uffici e Aziende</h3>
+                            <p>Creiamo ambienti di lavoro puliti, sicuri e produttivi.</p>
+                        </div>
+                    </a>
+                    <a href="#contatti" class="sector-card reveal" style="transition-delay: 0.4s;">
+                        <img src="https://images.pexels.com/photos/2832382/pexels-photo-2832382.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Edificio pubblico storico">
+                        <div class="sector-content">
+                            <h3>Enti Pubblici</h3>
+                            <p>Affidabilità e standard elevati per il settore pubblico.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contatti">
+            <div class="container">
+                <h2 class="reveal">Contattaci per un Preventivo Gratuito</h2>
+                <div class="contact-wrapper">
+                    <div class="contact-form-wrapper reveal">
+                        <form class="contact-form" action="#" method="POST">
+                            <div class="form-group">
+                                <input type="text" name="name" placeholder="Il tuo nome" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" name="email" placeholder="La tua email" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" name="subject" placeholder="Oggetto">
+                            </div>
+                            <div class="form-group">
+                                <textarea name="message" rows="6" placeholder="Il tuo messaggio" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Invia Messaggio</button>
+                        </form>
+                    </div>
+                    <div class="contact-info reveal" style="transition-delay: 0.2s;">
+                        <h3>Informazioni di Contatto</h3>
+                        <div class="contact-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Via Appia Nuova, 123 - 00184 Roma (RM), Italia</span>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+390612345678">+39 06 1234 5678</a>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:info@greensrls.net">info@greensrls.net</a>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Lun - Ven: 09:00 - 18:00</span>
+                        </div>
+                        <div class="contact-map">
+                             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2970.470542314546!2d12.49005931542173!3d41.88219567922194!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132f61b6532cf39f%3A0x2a9111f1813ac706!2sColosseum!5e0!3m2!1sen!2sit!4v1664456312345" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="logo">
+                        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="fill: var(--core-neutral);"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM159.3 128.8c-10.7-5.3-23.3-3-31 6.2s-7.8 22.2-2.5 31.9l38.2 70.8c-18.5 6.4-36.4 14-53.5 22.8c-32.5 16.7-60.8 38.6-84.8 65.4c-11.9 13.2-12.2 33.3-.8 46.8s32.2 17.2 46.2 5.1c21.9-19 48.2-34.1 78.4-44.8c30.1-10.7 62.7-16.3 96.9-16.3s66.8 5.6 96.9 16.3c30.2 10.7 56.5 25.8 78.4 44.8c14 12.1 34.2 11.4 46.2-5.1s11.1-33.6-.8-46.8c-24-26.8-52.3-48.7-84.8-65.4c-17.1-8.8-35-16.4-53.5-22.8l38.2-70.8c5.3-9.7 3-22.2-6.2-31.9s-22.2-7.8-31.9-2.5l-62.5 31.3L159.3 128.8z"/></svg>
+                        Green Srls
+                    </h4>
+                    <p>Il vostro partner unico per facility management a Roma. Affidabilità, professionalità e un approccio "Global Service".</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Link Utili</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#chi-siamo">Chi Siamo</a></li>
+                        <li><a href="#settori">Settori</a></li>
+                        <li><a href="#contatti">Lavora con noi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>I Nostri Servizi</h4>
+                    <ul>
+                        <li><a href="#servizi">Manutenzione Verde</a></li>
+                        <li><a href="#servizi">Pulizie Professionali</a></li>
+                        <li><a href="#servizi">Facchinaggio</a></li>
+                        <li><a href="#servizi">Disinfestazione</a></li>
+                    </ul>
+                </div>
+                 <div class="footer-col">
+                    <h4>Legale</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Termini e Condizioni</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Green Srls - Global Service. Tutti i diritti riservati. P.IVA 12345678901</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Cursor Trail ---
+            const cursorTrail = document.querySelector('.cursor-trail');
+            const interactiveElements = document.querySelectorAll('a, button, input, textarea, .service-card, .sector-card');
+            
+            document.addEventListener('mousemove', e => {
+                cursorTrail.style.left = `${e.clientX}px`;
+                cursorTrail.style.top = `${e.clientY}px`;
+            });
+            
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => cursorTrail.classList.add('grow'));
+                el.addEventListener('mouseleave', () => cursorTrail.classList.remove('grow'));
+            });
+            
+            document.addEventListener('mousedown', () => cursorTrail.classList.add('grow'));
+            document.addEventListener('mouseup', () => cursorTrail.classList.remove('grow'));
+            
+            document.body.addEventListener('mouseleave', () => cursorTrail.classList.add('hide'));
+            document.body.addEventListener('mouseenter', () => cursorTrail.classList.remove('hide'));
+            
+
+            // --- Mobile Hamburger Menu ---
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            
+            navLinks.forEach(link => link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }));
+
+            // --- Sticky Header ---
+            const header = document.querySelector('.main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // --- Scroll Reveal Animation with Intersection Observer ---
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+
+</body>
+</html>
+```
